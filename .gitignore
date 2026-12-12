@@ -17,3 +17,6 @@ ui_and_promo/
 .idea/
 *.swp
 .claude/settings.local.json
+
+# Test tooling
+node_modules/

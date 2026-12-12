@@ -1,96 +1,99 @@
-# The Schwwaaa VideoSampler 10 (VS10) TM
+# The Schwwaaa VideoSampler 10 (VS10)™
 
-A self-contained HTML video sampler that runs entirely in the browser. Load a local video, drop cue markers on the timeline, assign them to keyboard pads, play them live, build sequences, record jam performances, and export everything as JSON.
+<img src="docs/vs10-icon.png" alt="VS10 icon" width="80" align="right">
 
-screenshot here
+A self-contained video sampler that runs entirely in the browser. Load a
+local video or a YouTube link, drop cue markers on the timeline, trigger them
+from ten keyboard pads, record a live jam and play it back, and save
+everything as JSON.
 
-## Quick Start
+**Try it:** [vs10-demo.schwwaaa.net](https://vs10-demo.schwwaaa.net) — free, nothing to install.
+**Want more?** [VS20](https://vs20.schwwaaa.net) is the next step: 20 pads, MIDI, effects and a clean output for a second screen.
 
-1. Download or clone the project.
-2. Open `index.html` in a modern browser.
-3. Click **Choose File** and select a local video.
-4. Add markers or click **Auto-slice 10**.
-5. Trigger pads with keys `1–0`.
-6. Record, sequence, save, reload, repeat.
+![VS10 with a clip auto-sliced into 10 pads and a 4-hit jam recorded](docs/vs10-screenshot.jpg)
+
+Made by Agamemnon Juunes for [schwwaaa](https://schwwaaa.net).
+
+## Quick start
+
+1. Open [vs10-demo.schwwaaa.net](https://vs10-demo.schwwaaa.net), or download
+   this repository and open `index.html` in a current desktop browser.
+2. Click **Choose File** and pick a video on your computer, or paste a
+   YouTube link and click **Load Link**.
+3. Click **Auto-slice 10** (or add your own markers).
+4. Press keys `1`–`0` to trigger the pads.
+5. Press `R`, play some pads, press `R` again, then click **▶ Play Jam**.
+6. Click **Save Project** to keep it all.
 
 ## Controls
 
-| Action                        | Control                         |
-| ----------------------------- | ------------------------------- |
-| Play / pause video            | Spacebar or Play / Pause button |
-| Add marker                    | `M` or Add Marker button        |
-| Add marker on timeline        | Shift + click timeline          |
-| Seek timeline                 | Click timeline                  |
-| Trigger pads                  | `1 2 3 4 5 6 7 8 9 0`           |
-| Start / stop jam recording    | `R`                             |
-| Load recorded jam to sequence | `L`                             |
-| Nudge playhead                | `-1s` / `+1s` buttons           |
+| Action | Control |
+|---|---|
+| Play | Space, or **▶ Play** |
+| Pause | `P`, or **⏸ Pause** |
+| Add a marker at the playhead | `M`, or **+ Marker** |
+| Add a marker somewhere else | Shift-click the timeline |
+| Move a marker | Drag it on the timeline |
+| Seek | Click the timeline |
+| Nudge the playhead | **-1s**, **-0.1s**, **+0.1s**, **+1s** |
+| Trigger pads | `1 2 3 4 5 6 7 8 9 0`, or click a pad |
+| Start / stop recording a jam | `R`, or **Record Jam** |
+| Play back the recorded jam | **▶ Play Jam** (**■ Stop** stops it) |
 
-## Workflow
+## How it works
 
-### 1. Load a Video
+### 1. Load a video
 
-Use the file picker to load any browser-supported video file. The video stays local. The app creates a temporary object URL in your browser and does not upload anything.
+- **A file on your computer:** any format your browser can play. It stays on
+  your computer: VS10 plays it from a temporary in-browser address and never
+  uploads it.
+- **A YouTube link:** `youtube.com/watch?v=…`, `youtu.be/…`, `/shorts/…`,
+  `/live/…` and `/embed/…` links all work. VS10 plays it in YouTube's own
+  player, so YouTube sees that you watched it.
 
-### 2. Create Markers
+### 2. Make markers
 
-Markers are cue points. Each marker has:
+A marker is a cue point with a **label**, a **pad** (`1`–`0`), a **start
+time** and a **duration**. Make them three ways:
 
-* Label
-* Pad assignment
-* Start time
-* Duration
+- `M` or **+ Marker**: at the playhead.
+- Shift-click the timeline: at that spot.
+- **Auto-slice 10**: replaces all markers with ten equal slices, one per pad.
 
-You can create markers manually at the playhead, Shift-click them onto the timeline, or auto-slice the whole video into 10 pads.
+Click a marker (in the **Markers** list or on the timeline) to edit it under
+**Selected Marker**: label, pad, start and duration (type a number or use
+the slider), then **Save**. **Play Marker** previews it; **Delete** removes
+it.
 
-### 3. Assign Pads
+### 3. Pads
 
-Each marker can be assigned to one pad key. Pads use keys:
+Each pad plays the marker assigned to it. A pad belongs to one marker at a
+time: give a pad to a new marker and the old marker loses it.
 
-```text
-1 2 3 4 5 6 7 8 9 0
-```
+Pressing a pad jumps to its marker and plays. Two switches change what
+happens next:
 
-Only one marker can own a pad at a time. If you assign a used pad to a new marker, the previous marker is unassigned.
+- **Stop at end** (on by default): pause when the marker's duration is up.
+- **Loop cue**: keep repeating the selected marker.
 
-### 4. Play Cues
+### 4. JamZone: record a jam
 
-Click a pad or press its key. The video jumps to that marker and plays for the marker duration.
+Press `R` (or **Record Jam**), play pads live, then press `R` again. VS10
+keeps when you hit each pad. **Buffer** shows the result, e.g. *4 hits ·
+2.835 s* and the pad order. **▶ Play Jam** replays it with the same timing.
 
-Optional playback modes:
+Hits in the first 40 ms after you start recording are ignored, so the key
+press that starts recording never counts as a hit.
 
-* **Stop at cue end**: pauses playback when the cue duration ends.
-* **Loop selected cue**: repeatedly plays the selected marker.
+## Saving projects
 
-### 5. Build a Sequence
-
-Add pad cues into the sequence panel. Each sequence step can have a custom playback length independent of the marker’s cue duration.
-
-Sequence steps can be:
-
-* Played individually
-* Reordered
-* Duplicated
-* Deleted
-* Edited for duration
-
-### 6. Record a Jam
-
-Click **Record Jam** or press `R`, then trigger pads live. The app records the timing of your pad hits and turns the performance into a reusable sequence.
-
-After recording, you can:
-
-* Play the recorded jam directly
-* Load it into the editable sequence
-* Save it as JSON
-
-## Saving Projects
-
-Click **Save Project JSON** to export:
+**Save Project** downloads `vs10_project.json`:
 
 ```json
 {
   "version": 1,
+  "videoSource": { "type": "file", "name": "clip.mp4" },
+  "videoFileName": "clip.mp4",
   "markers": [],
   "sequence": [],
   "lastRecordedSequence": [],
@@ -98,46 +101,51 @@ Click **Save Project JSON** to export:
 }
 ```
 
-This saves your marker map, current sequence, recorded jam sequence, and raw jam events.
+It holds your markers, the recorded jam (`lastRecordedSequence`, plus the raw
+`jamEvents`) and which video you used. **The video itself is not saved.**
 
-To restore a project, click **Load Project JSON** and select a previously saved project file.
+**Load Project** opens a saved file. For a local video, VS10 then asks you to
+pick the video file again (it shows the file name it expects). For a YouTube
+project it reloads the link.
 
-## Saving Recorded Jams
+## Privacy
 
-Click **Save Recorded Jam JSON** to export only the most recent recorded jam:
+- Local videos never leave your computer.
+- The page loads two things from outside: its fonts from Google Fonts, and
+  YouTube's player script (used only when you load a YouTube link).
 
-```json
-{
-  "version": 1,
-  "type": "recorded_jam",
-  "recordedJam": []
-}
+## Browser support
+
+A current desktop browser: Chrome, Edge, Firefox or Safari. Which video
+formats play depends on the browser.
+
+## Development
+
+VS10 is one file: `index.html` holds the markup, styles and code. Open it in
+a browser to run it; there is no build step.
+
+An automated test (`tests/smoke.mjs`) opens the page in headless Chrome and
+does what a person does. It loads a 10-second test clip, auto-slices it,
+records a 4-hit jam, triggers pad 3, saves the project and loads it back. It
+fails on any JavaScript error. To run it you need Node.js 18+ and Google
+Chrome:
+
+```
+npm install
+npm test
 ```
 
-This is useful for saving performances separately from the full project state.
+Expected: eight lines starting with ✔, then `All VS10 checks passed.`
 
-## Notes
+On every push to `main`, GitHub Actions runs that test, then publishes the
+page to GitHub Pages only if the test passed
+(`.github/workflows/static.yml`). Pull requests run the test only.
 
-This is currently a single-file prototype. Everything lives in one HTML file: structure, styling, and JavaScript logic.
+Ideas for later: waveform or thumbnail previews on the timeline, importing a
+saved jam on its own, MIDI, pad colours, per-pad volume or speed, export to
+EDL or CSV, saving projects in the browser.
 
-That makes it easy to run, share, remix, and break apart later.
+## Licence
 
-Possible next steps:
-
-* Add waveform or thumbnail timeline previews
-* Add import for recorded jam JSON
-* Add MIDI controller support
-* Add pad colors
-* Add per-pad volume or speed
-* Add export to EDL, CSV, or video edit formats
-* Package as a reusable JavaScript library
-* Add persistent browser storage
-* Add project names and metadata
-
-## Browser Support
-
-Use a current desktop browser such as Chrome, Edge, Firefox, or Safari. Supported video formats depend on the browser.
-
-## License
-
-Add your preferred license here.
+No licence has been chosen yet, so all rights are reserved by schwwaaa. You're
+welcome to use VS10 at [vs10-demo.schwwaaa.net](https://vs10-demo.schwwaaa.net).

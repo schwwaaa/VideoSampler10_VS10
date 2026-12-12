@@ -1,0 +1,11 @@
+{
+  "name": "vs10",
+  "private": true,
+  "description": "VS10 is one HTML file; this only holds the automated browser test.",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
